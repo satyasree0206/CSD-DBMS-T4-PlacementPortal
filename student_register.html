@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Student Register</h2>
+
+    <!-- Message Area -->
+    <div id="message"></div>
+
+    <form action="student_register.php" method="post">
+        <input type="text" name="name" placeholder="Enter Name" required>
+        <input type="email" name="email" placeholder="Enter Email" required>
+        <input type="password" name="password" placeholder="Enter Password" required>
+        <input type="text" name="phone" placeholder="Enter Phone">
+        <input type="text" name="branch" placeholder="Enter Branch">
+        <input type="text" name="student_roll" placeholder="Student ID / Roll Number" required>
+
+<select name="year" required>
+    <option value="">Select Year</option>
+    <option value="1st Year">1st Year</option>
+    <option value="2nd Year">2nd Year</option>
+    <option value="3rd Year">3rd Year</option>
+    <option value="4th Year">4th Year</option>
+</select>
+        <input type="submit" value="Register">
+
+    </form>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const msg = document.getElementById("message");
+
+if (params.get("success")) {
+    msg.innerHTML = "<p style='color:green;'>Registration Successful!</p>";
+}
+
+if (params.get("error")) {
+    msg.innerHTML = "<p style='color:red;'>Something went wrong!</p>";
+}
+</script>
+
+</body>
+</html>

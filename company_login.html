@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Company Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Company Login</h2>
+    <div id="message"></div>
+    <form action="company_login.php" method="post">
+        <input type="email" name="email" placeholder="Enter Email" required>
+        <input type="password" name="password" placeholder="Enter Password" required>
+        <input type="submit" value="Login">
+    </form>
+</div>
+<script>
+const params = new URLSearchParams(window.location.search);
+const msg = document.getElementById("message");
+
+if (params.get("registered")) {
+    msg.innerHTML = "<p style='color:green;'>Registration successful! Please login.</p>";
+}
+
+if (params.get("error")) {
+    msg.innerHTML = "<p style='color:red;'>Invalid login!</p>";
+}
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
